@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/interactive-pricing-page/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <title>Pulse</title>
+    <meta name="description" content="SaaS style pricing page">
+    <script type="module" crossorigin src="/interactive-pricing-page/assets/index-BJEOZf9i.js"></script>
+    <link rel="stylesheet" crossorigin href="/interactive-pricing-page/assets/index-DW-14Sf7.css">
+  </head>
+  <body>
+    <div aria-hidden="true" class="overlay inset-0 fixed backdrop-blur-md bg-black/35 opacity-0 transition-all duration-200 z-50 pointer-events-none"></div>
+    <div aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="contact-sales-heading" inert class="modal flex flex-col gap-4 pt-12 pb-8 px-8 max-w-108 w-[95%] rounded-2xl opacity-0 bg-surface z-100 fixed top-[50%] left-[50%] translate-[-50%] pointer-events-none transition-all duration-200">
+      <button id="close-modal" aria-label="Close contact sales form" class="absolute top-4 right-4 cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+      </button>
+      <h3 id="contact-sales-heading" class="font-display text-xl/1.25 tracking-tight font-bold text-ink-1">Talk to sales</h3>
+      <p class="text-body-style text-ink-2 max-w-[40ch]">Tell us about your team and we'll send a custom quote within one business day.</p>
+      <form class="flex flex-col gap-1">
+        <label for="name" class="text-body-sm-style text-ink-2 mt-2">Your name</label>
+        <input id="name" type="text" class="px-2 py-1 rounded-md border border-border bg-bg text-body-style text-ink-2" placeholder="John Smith">
+        <label for="email" class="text-body-sm-style text-ink-2 mt-4">Work email</label>
+        <input id="email" type="email" class="px-2 py-1 rounded-md border border-border bg-bg text-body-style text-ink-2" placeholder="john@company.com">
+        <label for="company" class="text-body-sm-style text-ink-2 mt-4">Company</label>
+        <input id="company" type="text" class="px-2 py-1 rounded-md border border-border bg-bg text-body-style text-ink-2" placeholder="Acme Corp">
+        <label for="team-size" class="text-body-sm-style text-ink-2 mt-4">Team size</label>
+        <select id="team-size" class="px-2 py-1 rounded-md border border-border bg-bg text-body-style"><option value="">Select range</option><option>10–50</option><option>51–200</option><option>201–1000</option><option>1000+</option></select>
+        <label for="message" class="text-body-sm-style text-ink-2 mt-4">Anything else?</label>
+        <textarea id="message" rows="3" class="px-2 py-1 rounded-md border border-border bg-bg text-body-style text-ink-2" placeholder="Tell us what you're building..."></textarea>
+        <button class="submit-btn btn btn-secondary mt-4">Send message</button>
+      </form>
+    </div>
+    <header class="sticky top-0 bg-bg border-transparent border-b h-15 transition-all duration-200">
+      <div class="flex items-center justify-between main-container h-full">
+        <a href="" class="text-xl font-extrabold">Puls<span class="text-accent">e</span></a>
+
+        <nav class="max-sm:hidden">
+          <ul class="flex items-center gap-6 text-body-sm-style">
+            <li><a href="#" class="nav-link">Product</a></li>
+            <li><a href="#" class="nav-link">Docs</a></li>
+            <li><a href="#" class="nav-link active">Pricing</a></li>
+            <li><a href="#" class="nav-link">Blog</a></li>
+          </ul>
+        </nav>
+
+        <button class="btn py-0.5 px-3 text-body-sm">Sign in</button>
+      </div>
+    </header>
+    
+    
+    <main class="main-container flex flex-col gap-20 items-center">
+      <section class="flex flex-col items-center gap-4 text-center pt-24">
+        <h1>Pay for what<br/>you <span class="text-accent">actually</span> use.</h1>
+        <p class="text-body-lg-style text-ink-2 max-w-[40ch]">Three tiers, zero lock-in. Start free and scale when you're ready</p>
+      </section>
+
+      <section class="flex flex-col items-center gap-4 w-full">
+        <div class="flex max-sm:flex-wrap max-sm:justify-center items-center gap-3 text-body-sm-style text-ink-2 font-medium">
+          <p id="toggle-monthly" class="sm:ml-26 text-ink-1 transition-all duration-200">Monthly</p>
+          <button aria-pressed="false" aria-label="Toggle annual billing" id="toggle-button" class="w-10.5 flex justify-start rounded-full p-0.5 cursor-pointer transition-all duration-200">
+            <div class="w-4.5 h-4.5 rounded-full bg-surface shadow-[0_1px_3px_rgba(0,0,0,.18)] transition-all duration-200"></div>
+          </button>
+          <p id="toggle-annual" class="transition-all duration-200">Annual</p>
+          <div class="max-sm:basis-full flex justify-center">
+            <p id="save-pill" aria-hidden="true" class="text-overline-style text-accent bg-accent-bg rounded-full px-3.25 py-1.5 tracking-wider opacity-0 translate-y-2 transition-all duration-200">save 20%</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-center text-overline text-ink-3 border bg-surface border-border rounded-md p-0.5 px-1">
+          <button aria-pressed="true" data-currency="$" class="cur-btn px-2 py-0.5 rounded-md transition-all duration-300 cursor-pointer">$ USD</button>
+          <button data-currency="€" class="cur-btn px-2 py-0.5 rounded-md transition-all duration-300 cursor-pointer">€ EUR</button>
+          <button data-currency="£" class="cur-btn px-2 py-0.5 rounded-md transition-all duration-300 cursor-pointer">£ GBP</button>
+        </div>
+
+        <div class="grid max-lg:max-w-120 w-full grid-cols-1 lg:grid-cols-3 border border-border rounded-2xl overflow-hidden">
+          <div class="flex flex-col justify-between bg-surface p-8 gap-8">
+            <div class="flex flex-col gap-4 pb-4">
+              <p class="text-overline-style text-ink-3">free</p>
+              <p class="flex items-center text-6xl font-bold font-display mt-4"><span class="card-currency w-5 text-2xl text-ink-3">$</span>0</p>
+              <p class="text-body-sm-style text-ink-3">per seat / month<br/>Free forever</p>
+            </div>
+            <div class="flex flex-col border-t border-border pt-4">
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> 3 active projects</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> 5 GB storage</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Community support</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Basic analytics</p>
+              <p class="text-ink-2 py-2"><span class="text-accent font-bold">✓</span> 100 API req / day</p>
+            </div>
+            <button class="btn">Get started free</button>
+          </div>
+
+          <div class="flex flex-col justify-between bg-ink-1 p-8 gap-8 border-t-4 border-accent">
+            <div class="flex flex-col gap-4 pb-4">
+              <p class="text-overline-style text-accent bg-surface rounded-sm py-1 px-2">most popular</p>
+              <p class="text-overline-style text-ink-2">pro</p>
+              <p id="pro-price" class="flex items-center text-6xl font-bold font-display mt-4 text-surface"></p>
+              <p class="text-body-sm-style text-ink-2">per seat / month</p>
+              <p id="pro-savings" aria-hidden="true" class="text-body-sm-style text-ink-2 opacity-0 translate-y-2 transition-all duration-200"></p>
+            </div>
+            <div class="flex flex-col border-t border-ink-2 pt-4">
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> Unlimited projects</p>
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> 100 GB storage</p>
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> Priority email support</p>
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> Advanced analytics</p>
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> 10,000 API req / day</p>
+              <p class="text-ink-3 border-b border-ink-2 py-2"><span class="font-bold">✓</span> Custom domains</p>
+              <p class="text-ink-3 py-2"><span class="font-bold">✓</span> Team collaboration (5 seats)</p>
+            </div>
+            <button class="btn">Start free trial</button>
+          </div>
+
+          <div class="flex flex-col justify-between bg-surface p-8 gap-8">
+            <div class="flex flex-col gap-4 pb-4">
+              <p class="text-overline-style text-ink-3">enterprise</p>
+              <p class="flex items-center text-4xl font-bold font-display mt-4"><span class="card-currency w-5 text-2xl text-ink-3">$</span>Custom</p>
+              <p class="text-body-sm-style text-ink-3">Tailored to your scale</p>
+            </div>
+            <div class="flex flex-col border-t border-border pt-4">
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Everything in Pro</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Unlimited storage</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Dedicated account manager</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> SLA 99.99% uptime</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> Unlimited API requests</p>
+              <p class="text-ink-2 border-b border-border py-2"><span class="text-accent font-bold">✓</span> SSO / SAML</p>
+              <p class="text-ink-2 py-2"><span class="text-accent font-bold">✓</span> Custom contracts & billing</p>
+            </div>
+            <button id="contact-sales" class="btn">Contact sales</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col items-center gap-4 w-full">
+        <h2>Compare all features</h2>
+        <p class="text-ink-2">Every detail, side by side</p>
+        <div class="w-full rounded-2xl border border-border mt-4 overflow-hidden overflow-x-auto">
+          <table class="w-full text-ink-1">
+            <thead class="bg-surface">
+              <tr>
+                <th scope="col" class="px-4 py-6 text-overline-style text-ink-3 text-left min-w-52">feature</th>
+                <th scope="col" class="px-4 py-6 text-overline-style text-ink-3">free</th>
+                <th scope="col" class="px-4 py-6 text-overline-style text-accent shadow-[inset_0_-4px_0_0_var(--color-accent)]">pro</th>
+                <th scope="col" class="px-4 py-6 text-overline-style text-ink-3">enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-accent-bg border-t border-border"><th class="p-4 text-overline-style text-left" colspan="4">Projects & storage</th></tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Active projects</td>
+                <td class="p-4 text-body-sm-style text-center">3</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Storage</td>
+                <td class="p-4 text-body-sm-style text-center">5 GB</td>
+                <td class="p-4 text-body-sm-style text-center">100 GB</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">File size limit</td>
+                <td class="p-4 text-body-sm-style text-center">25 MB</td>
+                <td class="p-4 text-body-sm-style text-center">500 MB</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Version history</td>
+                <td class="p-4 text-body-sm-style text-center">7 days</td>
+                <td class="p-4 text-body-sm-style text-center">90 days</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="bg-accent-bg border-t border-border"><th class="p-4 text-overline-style text-left" colspan="4">Team & collaboration</th></tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Seats</td>
+                <td class="p-4 text-body-sm-style text-center">1</td>
+                <td class="p-4 text-body-sm-style text-center">5</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Guest access</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Role-based permissions</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Audit logs</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="bg-accent-bg border-t border-border"><th class="p-4 text-overline-style text-left" colspan="4">integrations & api</th></tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">API requests / day</td>
+                <td class="p-4 text-body-sm-style text-center">100</td>
+                <td class="p-4 text-body-sm-style text-center">10,000</td>
+                <td class="p-4 text-body-sm-style text-center">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Webhooks</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Custom integrations</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="bg-accent-bg border-t border-border"><th class="p-4 text-overline-style text-left" colspan="4">security & support</th></tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Support</td>
+                <td class="p-4 text-body-sm-style text-center">Community</td>
+                <td class="p-4 text-body-sm-style text-center">Priority email</td>
+                <td class="p-4 text-body-sm-style text-center">Dedicated manager</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">SSO / SAML</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">2FA enforcement</td>
+                <td class="p-4 text-body-sm-style text-ink-3 font-bold text-center">✗</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+                <td class="p-4 text-body-sm-style text-accent font-bold text-center">✓</td>
+              </tr>
+              <tr class="hover:bg-accent-bg border-t border-border">
+                <td class="p-4 text-body-sm-style text-ink-2">Uptime SLA</td>
+                <td class="p-4 text-body-sm-style text-center">-</td>
+                <td class="p-4 text-body-sm-style text-center">99.9%</td>
+                <td class="p-4 text-body-sm-style text-center">99.99%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="flex flex-col items-center gap-4 self-stretch">
+        <h2>Questions & answers</h2>
+        <p class="text-ink-2">Still unsure? <a href="#" class="link">Talk to us</a></p>
+        <div class="flex flex-col bg-surface border border-border rounded-2xl overflow-hidden w-full">
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-1" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">Can I change my plan later?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-1" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">Yes — upgrade or downgrade any time. Upgrades take effect instantly with prorated billing; downgrades kick in at the start of your next billing period so you keep your features until then.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-2" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">Is there a free trial for Pro?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-2" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">Every new account gets 14 days of Pro, no card required. If you don't upgrade before the trial ends your account moves to Free automatically — your data stays safe.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-3" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">How does annual billing work?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-3" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">Pay 12 months up front and save 20%. You receive one invoice per year and a reminder 30 days before renewal. Annual plans can be cancelled before renewal for a prorated refund.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-4" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">What payment methods do you accept?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-4" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">All major credit and debit cards (Visa, Mastercard, Amex), PayPal, and bank transfer for annual Enterprise contracts. All payments go through Stripe.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-5" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">Do you offer non-profit or education discounts?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-5" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">Yes. Verified non-profits and accredited educational institutions receive 40% off any paid plan. Contact sales with your details and we'll set you up within one business day.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-4 border-b border-border">
+            <button aria-expanded="false" aria-controls="faq-answer-6" class="faq-question flex items-center justify-between cursor-pointer transition-all duration-200">
+              <p class="text-body-lg-style font-medium">What happens to my data if I cancel?</p>
+              <svg class="shrink-0 ml-5 border border-border rounded-full p-0.5 transition-all duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div id="faq-answer-6" class="faq-answer max-h-0 overflow-hidden transition-all duration-200">
+              <p class="text-ink-2 py-2 pr-4">Your data stays in read-only mode for 30 days after cancellation so you can export everything. After 30 days it's permanently deleted. We never sell your data to third parties.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-6 w-full py-16 px-2 bg-surface items-center text-center border border-border rounded-2xl">
+        <h2 class="text-4xl sm:text-[2.75rem]">Start building today.</h2>
+        <p class="text-ink-2 text-body-lg-style">Join 40,000+ teams shipping faster with <span class="text-ink-1 font-bold">Puls</span><span class="text-accent font-bold">e</span>. No card required.</p>
+        <button class="btn btn-secondary">Create free account</button>
+      </section>
+    </main>
+
+    <footer class="h-15 border-t border-border text-body-sm-style text-ink-3 mt-20">
+      <div class="main-container flex max-sm:flex-col-reverse items-center justify-between h-full py-2">
+        <div>© 2026 Pulse Inc.</div>
+        <div class="flex gap-2">
+          <a href="#" class="nav-link">Privacy</a>· 
+          <a href="#" class="nav-link">Terms</a>· 
+          <a href="#" class="nav-link">Security</a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
