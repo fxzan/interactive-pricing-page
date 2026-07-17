@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+@theme {
+  /* Colors */
+  --color-bg:         #F7F6F3;
+  --color-surface:    #FFFFFF;
+  --color-card:       #FFFFFF;
+  --color-border:     #E4E2DC;
+  --color-accent:     #4540DE;
+  --color-accent-bg:  #F0EFFC;
+  --color-on-accent:  #FFFFFF;
+  --color-ink-1:      #0E0E0E;
+  --color-ink-2:      #5A5A5A;
+  --color-ink-3:      #9A9A9A;
+
+  /* Fonts */
+  --font-display: 'Sora', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Font sizes */
+  --text-hero:       clamp(2.5rem, 5.5vw, 4.125rem);   /* ~66px */
+  --text-h1:         clamp(1.5rem, 3vw, 2rem);         /* ~32px */
+  --text-h2:         1.375rem;                         /* 22px  */
+  --text-body-lg:    1rem;                             /* 16px  */
+  --text-body:       0.875rem;                         /* 14px  */
+  --text-body-sm:    0.8125rem;                        /* 13px  */
+  --text-overline:   0.6875rem;                        /* 11px  */
+  --text-caption:    0.75rem;                          /* 12px  */
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply scrollbar-gutter-auto scroll-smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink-1 font-body text-body/[1.6];
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent rounded-sm;
+  }
+
+  /* suppress focus ring on mouse click */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+
+  /* Body large — 1rem */
+  .text-body-lg-style {
+    font-family: var(--font-body);
+    font-size: var(--text-body-lg);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0em;
+  }
+
+  /* Body — 0.875rem */
+  .text-body-style {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0em;
+  }
+
+  /* Body small — 0.8125rem */
+  .text-body-sm-style {
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0em;
+  }
+
+  /* Overline / Eyebrow — 0.6875rem */
+  .text-overline-style {
+    font-family: var(--font-body);
+    font-size: var(--text-overline);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Caption / Footnote — 0.75rem */
+  .text-caption-style {
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0em;
+  }
+}
+
+@layer components {
+  .main-container {
+    @apply w-full max-w-[1060px] mx-auto px-10;
+  }
+
+  .btn {
+    @apply inline-block font-body text-body-sm font-medium py-3 px-7 bg-surface border-2 border-[#d4d2cc] rounded-md cursor-pointer transition-all duration-200;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .btn:focus-visible {
+    @apply bg-border;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-1 text-surface border-ink-1;
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:active,
+  .btn-secondary:focus-visible {
+    @apply bg-ink-2 border-ink-2;
+  }
+
+  .nav-link {
+    @apply text-ink-2 transition-colors duration-150;
+  }
+  .nav-link:hover {
+    @apply text-ink-1;
+  }
+  .nav-link.active {
+    @apply text-ink-1 font-medium;
+  }
+
+  .link {
+    @apply text-accent underline-offset-2 hover:underline;
+  }
+
+  button[aria-pressed="true"] {
+    @apply bg-accent-bg text-ink-1;
+  }
+
+  #toggle-button {
+    @apply  bg-border border border-[#d4d2cc]
+  }
+
+  #toggle-button[aria-pressed="true"] {
+    @apply bg-accent border-accent
+  }
+
+  .faq-question {
+    @apply text-left;
+  }
+}
+
+.header-scrolled {
+  @apply border-border bg-bg/90 backdrop-blur-md;
+}
+
+/* ---------------------- REDUCED MOTION ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
